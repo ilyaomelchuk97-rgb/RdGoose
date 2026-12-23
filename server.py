@@ -4,7 +4,7 @@ from urllib.error import URLError
 import socket
 import os
 
-CHANNELS = {'radiogoose','oldschool','rus','deep','bigroom','rock','phonk','electro','midtempo','dnb','trance','dancecore','harddance','hardstyle','hardcore'}
+CHANNELS = {'radiogoose','oldschool','rus','deep','bigroom','rock','phonk','electro','midtempo','dnb','trance','dancecore','harddance','hardstyle','hardcore','relax','hypertechno','dubstep','newyear'}
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.path.startswith('/radio/'):
@@ -12,7 +12,7 @@ class Handler(SimpleHTTPRequestHandler):
         slug = self.path.split('?', 1)[0].removeprefix('/radio/')
         if slug not in CHANNELS:
             self.send_error(404); return
-        for host in ('stream4.radiogoose.ru', 'stream3.radiogoose.ru', 'stream5.radiogoose.ru', 'stream.radiogoose.ru'):
+        for host in ('stream.radiogoose.ru', 'stream4.radiogoose.ru', 'stream3.radiogoose.ru', 'stream5.radiogoose.ru', 'stream1.radiogoose.ru', 'stream2.radiogoose.ru'):
             try:
                 req = Request(f'https://{host}/listen/{slug}/play', headers={'User-Agent': 'Mozilla/5.0', 'Accept': '*/*'})
                 upstream = urlopen(req, timeout=15)
